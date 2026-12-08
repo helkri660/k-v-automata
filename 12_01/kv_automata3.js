@@ -1,63 +1,83 @@
-//kv 2 átalakítása html kommtamibilis verzióvá
+function rendeles() {
 
-function rendeles(){
-    //változok értékének megadása
+    // Értékek beolvasása
     let italKod = document.getElementById("ital").value;
     let meret = document.getElementById("meret").value;
-    let egyenleg = document.getElementById("egyenleg").value;
+    let egyenleg = Number(document.getElementById("egyenlegbe").value);
+
     let ar = 0;
 
+    // Ital kiválasztása
     switch (italKod) {
         case "K1":
-            document.getElementById("italki").innerHTML = "Választott ital: Espresso";
+            document.getElementById("italki").innerHTML =
+                "Választott ital: Espresso";
             ar = 450;
             break;
 
         case "K2":
-            document.getElementById("italki").innerHTML = "Választott ital: Cappuccino";
+            document.getElementById("italki").innerHTML =
+                "Választott ital: Cappuccino";
             ar = 650;
             break;
 
         case "T1":
-            document.getElementById("italki").innerHTML = "Választott ital: Zöld tea";
+            document.getElementById("italki").innerHTML =
+                "Választott ital: Zöld tea";
             ar = 400;
             break;
 
-       default:
-        alert("Érvénytelen italkód!");  //mivel ki lehet választani mit kérsz ezért ez soha nem fut le de bent hagyom
-        ar = 0; 
+        default:
+            alert("Érvénytelen italkód!");
+            return;
     }
 
-    if (ar > 0){
-        switch (meret){
-            case "S":               
-            case "kicsi":           
-                break;
+    // Méret kiválasztása
+    switch (meret) {
+        case "S":
+            document.getElementById("meretki").innerHTML =
+                "Méret: Kicsi";
+            break;
 
-            case "M":
-            case "kozepes":
-                ar += 150;
-                break;
+        case "M":
+            document.getElementById("meretki").innerHTML =
+                "Méret: Közepes";
+            ar += 150;
+            break;
 
-            case "L":
-            case "nagy":
-                ar += 300;
-                break;
+        case "L":
+            document.getElementById("meretki").innerHTML =
+                "Méret: Nagy";
+            ar += 300;
+            break;
 
-            default:
-                document.getElementById("megjegyzes").innerHTML = "Ismeretlen méret, alapértelmezett (S) mérettel számolunk.";
-               
-        }
+        default:
+            document.getElementById("meretki").innerHTML =
+                "Méret: Ismeretlen";
     }
 
-    document.getElementById("fizetendo").innerHTML = "fizetendő összeg:",ar,"ft";
+    // Fizetendő összeg kiírása
+    document.getElementById("fizetendo").innerHTML =
+        "Fizetendő összeg: " + ar + " Ft";
 
-    if (ar < egyenleg || ar == egyenleg) {
+    // Fizetés
+    if (egyenleg >= ar) {
+
         egyenleg -= ar;
-        document.getElementById("egyenleg") = egyenleg;
-    } 
-    else{
-        document.getElementById("megjegyzes").innerHTML = "Nincs elég egyenleged!",ar - egyenleg," ft hiányzik!";
-    }
 
+        // Új egyenleg visszaírása az inputba
+        document.getElementById("egyenlegbe").value = egyenleg;
+
+        document.getElementById("megjegyzes").innerHTML =
+            "Sikeres rendelés! Maradék egyenleg: " +
+            egyenleg + " Ft";
+
+    } else {
+
+        document.getElementById("megjegyzes").innerHTML =
+            "Nincs elég egyenleged! Hiányzik: " +
+            (ar - egyenleg) +
+            " Ft";
+
+    }
 }
