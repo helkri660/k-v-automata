@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kávéautomata</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body id="bodyid">
+
+    <div class="kartya">
+        <h1> Okos Kávéautomata</h1>
+
+        <label>Ital:</label>
+        <select id="ital">
+            <option value="K1">Espresso</option>
+            <option value="K2">Cappuccino</option>
+            <option value="T1">Zöld tea</option>
+        </select>
+
+        <label>Méret:</label>
+        <select id="meret">
+            <option value="S">Kicsi</option>
+            <option value="M">Közepes</option>
+            <option value="L">Nagy</option>
+        </select>
+
+        <label>Egyenleg (Ft):</label>
+        <p id="egyenleg"><input type="number" id="egyenlegbe" value="1000" min="0"></p>
+
+        <label>Rendelésed:</label>
+        <p id="italki">-</p>
+        <p id="meretki">-</p>
+
+        <button onclick="rendeles()">Rendelés</button>
+
+        <p id="fizetendo"></p>
+        <p id="megjegyzes"></p>
+    </div>
+
+    <script src="kv_automata3.js">
+        //document.getElementById("egyenleg").value = 500;      majd ezt lehet az érték megváltoztatásához használni
+        
+    </script>
+
+</body>
+</html>
